@@ -1,0 +1,10 @@
+{
+  "name": "zero-change-trial",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev:web": "pnpm --filter zct-web dev",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  }
+}

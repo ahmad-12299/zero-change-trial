@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    env_file: ../.env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+  api:
+    build: ../apps/api
+    env_file: ../.env
+    depends_on: {db: {condition: service_healthy}, redis: {condition: service_started}}
+    volumes: [garments:/data/garments]
+    ports: ["8000:8000"]
+  worker:
+    build: ../apps/blender-worker
+    env_file: ../.env
+    depends_on: [redis, api]
+    volumes: [garments:/data/garments]
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: [../apps/web:/app]
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host"
+    ports: ["5173:5173"]
+volumes:
+  pgdata:
+  garments:

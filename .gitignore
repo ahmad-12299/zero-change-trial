@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.blend1
+storage/
+infra/storage/
+apps/blender-worker/exports/
+apps/blender-worker/validation/
+coverage/
+.DS_Store
