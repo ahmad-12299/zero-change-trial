@@ -1,1 +1,2 @@
-// TODO: occlusion (pure TypeScript, no React imports)
+// Not implemented in phase 1. Will hide garment parts behind arms using the segmentation mask.
+export {};
