@@ -10,6 +10,8 @@ const ASSETS = { wasmBaseUrl: "/w", modelUrl: "/m" };
 function backend(kind: "worker" | "main", initError?: Error): PoseBackend {
   return {
     kind,
+      delegate: "CPU" as const,
+      
     init: vi.fn(() => (initError ? Promise.reject(initError) : Promise.resolve())),
     detect: vi.fn(() => Promise.resolve(makeFrame())),
     dispose: vi.fn(),
