@@ -1,1 +1,3 @@
-// TODO: compositor (pure TypeScript, no React imports)
+// Not needed in phase 1: the <video> element sits under the transparent WebGL canvas.
+// Reserved for recording/screenshot export (video + overlay merged into one canvas).
+export {};

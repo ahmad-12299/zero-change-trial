@@ -1,1 +1,2 @@
-// TODO: MediaPipe Image Segmenter (selfie_multiclass_256x256) off the main thread
+// Not implemented in phase 1. See engine/segmentation.ts.
+export {};
