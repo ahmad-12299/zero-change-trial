@@ -2,6 +2,7 @@ services:
   db:
     image: postgres:16
     env_file: ../.env
+    ports: ["127.0.0.1:${DB_HOST_PORT:-5432}:5432"]  # local DB tools only; set DB_HOST_PORT if 5432 is taken
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
@@ -12,6 +13,8 @@ services:
   api:
     build: ../apps/api
     env_file: ../.env
+    # Dev convenience: apply migrations, then serve. Production runs `alembic upgrade head` as a release step.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
     depends_on: {db: {condition: service_healthy}, redis: {condition: service_started}}
     volumes: [garments:/data/garments]
     ports: ["8000:8000"]
